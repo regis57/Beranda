@@ -1,0 +1,15 @@
+# The page people see when they press "New issue": help first, then the two forms.
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting (start here)
+    url: https://github.com/regis57/Beranda/wiki/Troubleshooting
+    about: One line per problem, with its fix. Most problems end here.
+  - name: The manual
+    url: https://github.com/regis57/Beranda/wiki
+    about: Install and update, the settings box by box, voice, security.
+  - name: Le mode d'emploi en français
+    url: https://github.com/regis57/Beranda/blob/main/README.fr.md
+    about: Installer Beranda, le régler, et quoi faire quand quelque chose bloque.
+  - name: Report a security problem privately
+    url: https://github.com/regis57/Beranda/security/advisories/new
+    about: Please not in a public issue. Only the maintainer sees this report.

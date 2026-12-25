@@ -1,0 +1,33 @@
+name: Suggest an idea
+description: Something Beranda could show or do, a language, a theme, a source.
+title: "[Idea] "
+labels: ["contact", "idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time.
+
+        Before you write, have a look at the **[Roadmap](https://github.com/regis57/Beranda/wiki/Roadmap)**: it says what comes now, next and later, and [what we won't do, and why](https://github.com/regis57/Beranda/wiki/Roadmap#what-we-wont-do-and-why).
+
+        You can write in English or in French (vous pouvez écrire en français).
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Beranda to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What for?
+      description: When would you use it, and what do you do today instead?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup, if it matters
+      description: For example the country, the language, a mirror or a tablet.
+    validations:
+      required: false

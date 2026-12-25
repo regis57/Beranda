@@ -1,0 +1,70 @@
+name: Something does not work
+description: The Troubleshooting page and "beranda doctor" did not solve it.
+title: "[Help] "
+labels: ["contact", "support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## First, the two-minute answers
+
+        Most problems already have their fix written down. Please look here first:
+
+        - **[Troubleshooting](https://github.com/regis57/Beranda/wiki/Troubleshooting)**: one line per problem (an empty box, the microphone, the Wi-Fi, a forgotten PIN, a black screen) with its fix.
+        - **On the Pi, type `sudo beranda doctor`**: it checks the installation and says what it found.
+        - **The manual**: [install and update](https://github.com/regis57/Beranda/wiki/Install-and-Update) · [the settings, box by box](https://github.com/regis57/Beranda/wiki/Settings-box-by-box) · [voice](https://github.com/regis57/Beranda/wiki/Voice-control). The README also exists [in French](https://github.com/regis57/Beranda/blob/main/README.fr.md).
+
+        Still stuck? Fill in the form below. Beranda is a spare-time project: there is no promised delay, but every report is read. You can write in English or in French (vous pouvez écrire en français).
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Installing or updating
+        - The screen (what the mirror shows)
+        - The settings page
+        - Weather and warnings
+        - Calendar
+        - News
+        - Photos
+        - Radio
+        - TV
+        - Voice
+        - Wi-Fi
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Beranda version
+      description: The settings page shows it under System. Not installed yet? Write "not installed".
+      placeholder: "0.20.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: What runs Beranda, and what shows it?
+      description: For example "Raspberry Pi 3B+ with an HDMI screen", or "Pi 4, and an old Android tablet in Chrome".
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: What you did, what you saw (the exact words on the screen), and since when.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: The diagnostic file
+      description: |
+        Settings page → *Advanced user* → *Download the diagnostic file*, then drop that file into this box. It holds no password, calendar link, feed address or PIN.
+
+        **This page is public.** The file names your town (the position itself is rounded to about 10 km): open it and delete the line that starts with `town:` if you would rather not show it. On a screenshot, hide what is personal (your calendar, your photos).
+
+        No settings page to open? Paste what `sudo beranda doctor` prints, or the last lines the installer printed.
+    validations:
+      required: true
