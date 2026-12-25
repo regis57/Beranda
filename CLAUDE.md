@@ -119,3 +119,23 @@ The last three drive Chromium through Playwright. The container has it already
 
 Adding strings to many language files is done with a one-off Python script in the scratchpad,
 never by hand.
+
+## Issues opened by people (26 December 2026)
+
+*New issue* offers the help first (Troubleshooting, the manual, the French README), then two forms
+in `.github/ISSUE_TEMPLATE/`: *Something does not work* (labels `contact`, `support`), which asks
+for the diagnostic file, and *Suggest an idea* (`contact`, `idea`). Only the forms add `contact`,
+so an issue opened by a workflow is never counted as a contact.
+
+When a `contact` issue is closed, give it **one cause label** and close it with the pull request
+that removes the cause (`Fixes #N`) whenever there is one:
+
+| Label | The cause was | What closes it |
+|---|---|---|
+| `cause-docs` | the answer was missing, wrong or hard to find | the page, the hint or the message, in plain words |
+| `cause-bug` | Beranda was wrong | the fix, with a test that fails without it |
+| `cause-outside` | a source, a browser or the system changed | adapt, or a line in Troubleshooting |
+| `cause-setup` | the person's own device, network or settings | a clearer check in `beranda doctor` or on the settings page, if one can prevent the next |
+
+An issue is public: when a screenshot or a paste shows something personal (a calendar, photos, an
+address), edit it out and tell the person.
