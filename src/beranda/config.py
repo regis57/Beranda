@@ -114,7 +114,7 @@ class Config:
     alerts_area: str = ""  # the name of your area as MeteoAlarm writes it, e.g. "Moselle"
     widget_ephemeris: bool = True  # name day, length of the day, the local calendar
     widget_nameday_top: bool = True  # the name day in big at the top right (France theme), in name-day countries
-    widget_prayer: bool = True  # the next prayer under the moon, in countries whose state religion is Islam
+    widget_prayer: bool = True  # the next prayer under the moon, in countries where most people are Muslim
     # For people who see badly or cannot read the screen: bigger text, black-on-white colours,
     # and a button (plus a voice command) that reads the day out loud.
     a11y_large_text: bool = False

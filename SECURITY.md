@@ -56,7 +56,7 @@ actions. See [Contributing](https://github.com/regis57/Beranda/wiki/Contributing
 
 When one of those checks flags something that turns out to be deliberate, it is not quietly
 switched off: the reason is written next to the code, in one sentence, so the next person reading
-it does not have to guess. Three things in Beranda are deliberate and will keep being flagged:
+it does not have to guess. Four things in Beranda are deliberate and will keep being flagged:
 
 - **It listens on every address.** It has to - a phone on the home network must be able to reach it.
 - **The photo folder and the folder for downloaded copies are paths you choose.** Choosing them is
@@ -64,3 +64,6 @@ it does not have to guess. Three things in Beranda are deliberate and will keep 
 - **It downloads from addresses you give it** - a calendar, a news feed, a TV guide. That is the
   whole feature. Every one of them goes through the same check first: http or https only, a real
   site name, no password hidden in the address, nothing invisible (see `src/beranda/urls.py`).
+- **The Wi-Fi setup page passes the name and password you type to the Pi's network tool.** They are
+  checked first and handed over as separate words, never as a command line, so nothing typed there
+  can run anything (see `src/beranda/wifi_setup.py`).

@@ -550,7 +550,7 @@ function renderSky() {
     div.textContent = line;
     return div;
   }));
-  // The server only sends a prayer in countries whose state religion is Islam, with the
+  // The server only sends a prayer in countries where most people are Muslim, with the
   // extra switched on; the time is the place's own, like sunrise and sunset below.
   const prayer = state.sky.prayer;
   $('moon-prayer').hidden = !prayer;

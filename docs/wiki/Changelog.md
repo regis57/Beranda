@@ -244,3 +244,13 @@ One line per version, newest last. Each one was a pull request on
   service, using each country's own method (Umm al-Qura, Egyptian, Karachi with Hanafi Asr, Tehran,
   JAKIM, Morocco...); it can differ from a mosque's timetable by a minute or two. Shown in all 55
   display languages, and it can be switched off in box 4 like the other extras
+- **v0.21.0**: the **next prayer in 48 countries instead of 25**: every country of the Organisation of
+  Islamic Cooperation where most people are Muslim, plus Kosovo, and no longer only those whose
+  constitution names Islam the state religion. Indonesia, Turkey, Tunisia, Senegal, Syria, Lebanon,
+  Nigeria, Central Asia, Albania and others join. The times also follow each authority's published rule
+  more closely, including the **minutes it adds to be on the safe side** (seven after sunset in Turkey,
+  five in Oman, three in Algeria and Morocco), and the rules for Oman, the Maldives and Palestine are
+  corrected: in Oman the night prayer was shown much too late. Far
+  from Greenwich (Malaysia, Brunei, some weeks elsewhere) the dawn prayer was dated a day late and
+  announced all day long; that is fixed too. Every CodeQL alert was gone through
+  again: no real flaw, and the reasons are on the [Security](Security) page

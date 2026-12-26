@@ -1,6 +1,6 @@
 # Status
 
-**Beranda 0.20.0 - alpha.** Used every day by the author on a Raspberry Pi 4 (2 GB).
+**Beranda 0.21.0 - alpha.** Used every day by the author on a Raspberry Pi 4 (2 GB).
 "Alpha" means: it works and is used, but only a few boards and browsers have been tried for real.
 
 ## What works, and how we know
@@ -41,7 +41,8 @@ Beranda is a home-network app that never runs as root, so the checks are aimed a
 linter's security rules, CodeQL on every pull request and weekly, gitleaks over the whole history
 (nothing found), Dependabot on the libraries and the CI actions, shellcheck on the installer and the
 root services. In October 2026 every CodeQL alert was gone through: the real ones were fixed in
-0.16.8, the deliberate ones explained in the code and closed.
+0.16.8, the deliberate ones explained in the code and closed. Gone through again in December 2026
+with CodeQL 2.27.7: nothing in the JavaScript, nine alerts in the Python, none of them a real flaw.
 
 Since 0.16.9 Beranda answers the home network only (the screen and the photos too), and wrong PINs
 are counted per device, with waits that grow. Known limit, said plainly: on the home network the
