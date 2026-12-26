@@ -153,7 +153,7 @@ Nothing reaches the `main` branch without going through a pull request and these
 
 | Check | What it looks for | When |
 |---|---|---|
-| **Automated tests** (about 540) | Beranda doing what it should, including refusing what it should | every change |
+| **Automated tests** (about 800) | Beranda doing what it should, including refusing what it should | every change |
 | **ruff**, with its security rules on | risky patterns in Python: shell commands, unsafe temporary files, swallowed errors, dates without a time zone... | every change |
 | **shellcheck** | mistakes in the installer and the root scripts | every change |
 | **A full install** | the one-line installer, on a fresh Ubuntu machine | every change |
@@ -170,7 +170,7 @@ And around them:
 
 ### When a check flags something on purpose
 
-It is not quietly switched off: the reason is written next to the code, in one sentence. Three things
+It is not quietly switched off: the reason is written next to the code, in one sentence. Four things
 are deliberate and will keep being flagged:
 
 - **Beranda listens on every address of the Pi.** It has to: your phone must be able to reach it.
@@ -178,6 +178,12 @@ are deliberate and will keep being flagged:
   point. Beranda runs as its own user, so it can only read and write where that user may.
 - **Beranda downloads from addresses you give it.** That is the whole feature; each one goes through
   the check described above (`src/beranda/urls.py`).
+- **The Wi-Fi setup page passes the network name and password you type to the Pi's network tool.** That
+  is how it joins your Wi-Fi. They are checked first, and handed over as separate words, never as a
+  command line, so nothing typed there can run anything (`src/beranda/wifi_setup.py`).
 
 In October 2026 every CodeQL alert was gone through: the real ones were fixed in 0.16.8, the
-deliberate ones were explained in the code and closed with that reason.
+deliberate ones were explained in the code and closed with that reason. They were gone through again in
+December 2026, with version 2.27.7: nothing in the JavaScript, and nine alerts in the Python, none of
+them a real flaw. Seven are the four things above. The other two are in the tests, not in Beranda: one
+gives a file the wrong permission on purpose, to check that it is refused, and the other no longer needs to.

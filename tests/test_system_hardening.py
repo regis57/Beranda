@@ -75,14 +75,14 @@ def test_a_wifi_answer_never_follows_a_planted_link(tmp_path, monkeypatch):
     answers.mkdir()
     victim = tmp_path / "victim"
     victim.write_text("precious")
-    os.chmod(victim, 0o755)  # noqa: S103 - a program-like file, to see its mode is left alone
+    os.chmod(victim, 0o700)  # not the mode of an answer, to see it is left alone
     (answers / ".aaaaaaaaaaaa.tmp").symlink_to(victim)
     monkeypatch.setenv("BERANDA_WIFI_JOBS", str(answers))
     request = tmp_path / "wifi-aaaaaaaaaaaa.json"
     request.write_text(json.dumps({"op": "radio_on"}))
     os.chmod(request, 0o600)
     wifi.job_main([str(request)])
-    assert victim.read_text() == "precious" and stat.S_IMODE(victim.stat().st_mode) == 0o755
+    assert victim.read_text() == "precious" and stat.S_IMODE(victim.stat().st_mode) == 0o700
     assert json.loads((answers / "aaaaaaaaaaaa.json").read_text())["done"] is True
 
 

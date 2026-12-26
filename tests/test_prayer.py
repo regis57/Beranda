@@ -1,4 +1,4 @@
-"""The next prayer under the moon, in countries whose constitution makes Islam the state religion."""
+"""The next prayer under the moon, in countries where most people are Muslim."""
 
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -71,9 +71,79 @@ def test_after_isha_the_next_is_tomorrows_fajr():
     assert nxt == {"name": "fajr", "at": tomorrow.isoformat(timespec="minutes")}
 
 
-@pytest.mark.parametrize("country", ["FR", "ID", "TR", "TN", "US", ""])
-def test_nothing_outside_the_countries_that_declare_islam_their_religion(country):
+@pytest.mark.parametrize("country", ["FR", "US", "IN", "CI", "UG", "GY", ""])
+def test_nothing_where_most_people_are_not_muslim(country):
+    # Ivory Coast, Uganda and Guyana belong to the Organisation of Islamic Cooperation all the
+    # same: being a member is not enough.
     assert prayer.next_prayer(datetime(2026, 10, 18, 12, tzinfo=ZoneInfo("UTC")), *CAIRO, country) is None
+
+
+@pytest.mark.parametrize("country", ["TR", "ID", "TN", "SN", "UZ", "AL", "XK", "NG", "SY", "MA", "SA"])
+def test_shown_where_most_people_are_muslim_even_with_no_state_religion(country):
+    assert prayer.next_prayer(datetime(2026, 10, 18, 12, tzinfo=ZoneInfo("UTC")), *CAIRO, country)
+
+
+def test_every_country_can_be_chosen_in_the_settings():
+    from beranda.providers import countries
+
+    assert set(prayer.COUNTRIES) <= set(countries.COUNTRY_LANGUAGES)
+
+
+@pytest.mark.parametrize(("country", "place", "margins"), [
+    # What each authority adds to the sun's own time, in minutes: Dhuhr after the transit,
+    # Maghrib after sunset. Maghrib is when a fast ends, so showing it early is the worst mistake.
+    ("TR", (41.01, 28.98, "Europe/Istanbul"), (5, 7)),
+    ("ID", (-6.2, 106.85, "Asia/Jakarta"), (3, 3)),
+    ("TN", (36.8, 10.18, "Africa/Tunis"), (7, 2)),
+    ("DZ", (36.75, 3.06, "Africa/Algiers"), (1, 3)),
+    ("MA", (34.02, -6.84, "Africa/Casablanca"), (5, 3)),
+    ("OM", (23.59, 58.41, "Asia/Muscat"), (5, 5)),
+    ("QA", (25.29, 51.53, "Asia/Qatar"), (1, 2)),
+])
+def test_the_minutes_an_authority_adds_are_added(country, place, margins):
+    from astral import Observer
+    from astral.sun import noon, sunset
+
+    day, where, zone = date(2026, 3, 20), Observer(*place[:2]), ZoneInfo(place[2])
+    found = prayer.times(day, *place, country)
+    for name, sun, margin in (("dhuhr", noon, margins[0]), ("maghrib", sunset, margins[1])):
+        late = (found[name] - sun(where, day, tzinfo=zone)).total_seconds() / 60
+        assert abs(late - margin) <= 1, (country, name, late)
+
+
+def test_oman_isha_follows_the_sun_not_a_fixed_ninety_minutes():
+    found = prayer.times(date(2026, 3, 20), 23.59, 58.41, "Asia/Muscat", "OM")
+    assert found["isha"] - found["maghrib"] < timedelta(minutes=80)
+
+
+@pytest.mark.parametrize("day", [date(2026, 6, 21), date(2026, 12, 21)])
+def test_northern_kazakhstan_has_five_prayers_even_in_midsummer(day):
+    # Petropavl, 55 degrees north: in June the sun never gets 15 degrees below the horizon.
+    found = prayer.times(day, 54.87, 69.15, "Asia/Almaty", "KZ")
+    moments = [found[name] for name in prayer.PRAYERS]
+    assert None not in moments and moments == sorted(moments)
+
+
+@pytest.mark.parametrize(("clock", "expected"), [((3, 0), "fajr"), ((10, 0), "dhuhr"), ((22, 0), "fajr")])
+def test_far_from_greenwich_the_next_prayer_is_still_the_right_one(clock, expected):
+    # Dawn in Kuala Lumpur is still the day before in universal time, and it used to be dated
+    # a day late: the screen announced Fajr all day long.
+    now = datetime(2026, 10, 18, *clock, tzinfo=ZoneInfo("Asia/Kuala_Lumpur"))
+    assert prayer.next_prayer(now, 3.14, 101.69, "Asia/Kuala_Lumpur", "MY")["name"] == expected
+
+
+@pytest.mark.parametrize(("country", "place"), [
+    ("MY", (3.14, 101.69, "Asia/Kuala_Lumpur")), ("ID", (-2.53, 140.72, "Asia/Jayapura")),
+    ("OM", (23.59, 58.41, "Asia/Muscat")), ("KZ", (54.87, 69.15, "Asia/Almaty")),
+    ("KG", (42.87, 74.59, "Asia/Bishkek")), ("BD", (23.81, 90.41, "Asia/Dhaka")),
+    ("SN", (14.69, -17.45, "Africa/Dakar")), ("TR", (41.01, 28.98, "Europe/Istanbul")),
+])
+def test_every_day_of_the_year_has_its_five_prayers_in_order(country, place):
+    for i in range(365):
+        day = date(2026, 1, 1) + timedelta(days=i)
+        moments = list(prayer.times(day, *place, country).values())
+        assert None not in moments and moments == sorted(moments), (day, moments)
+        assert moments[0].date() == day, (day, moments)
 
 
 def test_lower_case_country_codes_work():
