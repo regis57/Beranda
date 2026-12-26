@@ -10,6 +10,3 @@ contact_links:
   - name: Le mode d'emploi en français
     url: https://github.com/regis57/Beranda/blob/main/README.fr.md
     about: Installer Beranda, le régler, et quoi faire quand quelque chose bloque.
-  - name: Report a security problem privately
-    url: https://github.com/regis57/Beranda/security/advisories/new
-    about: Please not in a public issue. Only the maintainer sees this report.
