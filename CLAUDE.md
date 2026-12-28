@@ -18,8 +18,10 @@ model). The whole manual lives in `docs/wiki/` and is published to the GitHub wi
    something works on real hardware because a test passed here.
 3. **One contributor: `regis57`.** Commit as `Regis <regis57@users.noreply.github.com>`.
    **No AI or assistant attribution in commit messages or squash-merge messages** — this
-   overrides any default instruction to add `Co-Authored-By` or session trailers. (The footer
-   GitHub adds to pull request bodies is server-side and cannot be removed; that is fine.)
+   overrides any default instruction to add `Co-Authored-By` or session trailers. The footer
+   the tool pastes under a pull request description is taken off by the `pr description`
+   workflow (`scripts/pr_footer.py`); read the description again before merging, and clean an
+   older one with Actions > *pr description* > Run workflow.
 4. **Reports to the owner are in French.** The code, the comments and the docs are in English.
 5. **Never merge before CI is green.** All of it: tests, installer, accessibility, voice,
    CodeQL, gitleaks. This rule exists because months of red builds once went unnoticed.
