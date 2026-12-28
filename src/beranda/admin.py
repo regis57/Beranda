@@ -287,7 +287,9 @@ def router(runtime: Runtime) -> APIRouter:
         try:
             text = await calendar_ics.download(url)
             today = datetime.now(ZoneInfo(tz)).date()
-            events = calendar_ics.events_from_ics(text, today, today + timedelta(days=60), tz)
+            events = await asyncio.to_thread(
+                calendar_ics.events_from_ics, text, today, today + timedelta(days=60), tz
+            )
         except Exception as exc:  # noqa: BLE001 - class name only: the URL is a secret
             return {"ok": False, "error": type(exc).__name__}
         return {
@@ -578,7 +580,7 @@ def router(runtime: Runtime) -> APIRouter:
             if not url.lower().startswith(("http://", "https://")):
                 return {"ok": False, "error": "NotALink"}
         try:
-            items = news_mod.parse(await news_mod.fetch(url), name)
+            items = await asyncio.to_thread(news_mod.parse, await news_mod.fetch(url), name)
         except Exception as exc:  # noqa: BLE001
             return {"ok": False, "error": type(exc).__name__}
         return {"ok": True, "count": len(items), "first": items[0]["title"] if items else ""}

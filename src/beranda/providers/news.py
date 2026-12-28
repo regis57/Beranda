@@ -22,7 +22,9 @@ MAX_AGE = timedelta(days=3)
 PER_SOURCE = 5
 TOTAL = 24
 
-_TAGS = re.compile(r"<[^>]+>")
+# Stops at the next "<" as well as at ">": with "<[^>]+>", a title made of nothing but "<" was
+# read again from each one to the end, and a feed of the allowed size kept the Pi busy for hours.
+_TAGS = re.compile(r"<[^<>]*>")
 _SPACES = re.compile(r"\s+")
 
 

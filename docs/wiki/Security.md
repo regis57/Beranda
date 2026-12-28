@@ -71,6 +71,17 @@ Counted **one phone or computer at a time**, so a guest's laptop guessing never 
 | **Root services choose where commands come from** | They set their own `PATH`, so a command such as `nmcli` can only ever be found in folders that root owns. |
 | **The SD card is kept tidy** | Every update clears old caches and caps the logs (50 MB), so a full card does not stop the Pi. |
 
+### What comes from outside: feeds, calendars, TV guides
+
+Beranda reads things other people write: a news site, an invitation somebody sent you, a TV guide.
+
+| Protection | What it means for you |
+|---|---|
+| **Nothing in them is ever run** | A headline or an event title is shown as plain text, whatever it contains. |
+| **They cannot read your files** | The old trick of a feed that asks for a file of the Pi (XXE), or that swells until the memory is full, is refused. |
+| **They cannot freeze the screen** | An event that repeats more than once an hour is shown once, without its repeats, and a trapped headline is read as fast as any other. |
+| **Size limits** | A feed, a calendar or a guide that is far too big is not downloaded to the end. |
+
 ### Your secrets
 
 | Secret | Where it lives | Where it never goes |

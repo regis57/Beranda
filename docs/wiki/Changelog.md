@@ -254,3 +254,8 @@ One line per version, newest last. Each one was a pull request on
   from Greenwich (Malaysia, Brunei, some weeks elsewhere) the dawn prayer was dated a day late and
   announced all day long; that is fixed too. Every CodeQL alert was gone through
   again: no real flaw, and the reasons are on the [Security](Security) page
+- **v0.21.1**: a calendar or a news feed written to do harm can no longer **freeze the screen**. An
+  invitation that "repeats every second", or a headline made of nothing but `<`, kept the Pi busy for
+  minutes or hours. Such an event is now shown once, without its repeats, and big calendars and feeds
+  are read beside the screen instead of in its way. Everything else in your agenda is unchanged. These
+  traps are tried again at every version (see [Security](Security))

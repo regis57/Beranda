@@ -107,7 +107,8 @@ async def build_news(cfg: Config, cache: Cache, now: datetime, errors: dict, sta
 
     async def one(key: str, name: str, url: str) -> list[dict]:
         async def load() -> list[dict]:
-            items = news_mod.parse(await news_mod.fetch(url), name)
+            # Off the event loop, like the TV guide: a big feed must not freeze the screen.
+            items = await asyncio.to_thread(news_mod.parse, await news_mod.fetch(url), name)
             for item in items:
                 if not item["source"]:
                     item["source"] = item["host"].removeprefix("www.")
@@ -162,7 +163,8 @@ async def build_state(
 
         async def load(url=url, index=index) -> list[dict]:
             text = await calendar_ics.download(url)
-            return calendar_ics.events_from_ics(text, start, end, loc.timezone, index)
+            # Off the event loop, like the TV guide: a big calendar must not freeze the screen.
+            return await asyncio.to_thread(calendar_ics.events_from_ics, text, start, end, loc.timezone, index)
 
         try:
             # The key holds the link only, not the month window: otherwise, offline on the 1st of
