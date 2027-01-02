@@ -259,3 +259,6 @@ One line per version, newest last. Each one was a pull request on
   minutes or hours. Such an event is now shown once, without its repeats, and big calendars and feeds
   are read beside the screen instead of in its way. Everything else in your agenda is unchanged. These
   traps are tried again at every version (see [Security](Security))
+- **v0.21.2**: **more ways to say things in French** to the microphone button: "éteins la radio",
+  "allume la radio", "lance FIP", "change de station", "monte le volume", "donne-moi les infos",
+  "qu'est-ce que je fais demain" and others

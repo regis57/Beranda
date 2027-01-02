@@ -76,3 +76,29 @@ def test_a_trigger_inside_a_longer_word_does_not_count():
 )
 def test_a_regional_language_code_understands_the_base_language(text, language, intent):
     assert voice.parse_intent(text, language) == {"intent": intent}
+
+
+@pytest.mark.parametrize(
+    ("said", "intent"),
+    [
+        ("il fait quel temps", "weather"), ("quelle température fait-il", "weather"), ("est-ce qu'il fait froid", "weather"),
+        ("éteins la radio", "radio_stop"), ("coupe le son", "radio_stop"), ("arrête la musique", "radio_stop"),
+        ("allume la radio", "radio_play"), ("lance FIP", "radio_play"), ("je veux écouter FIP", "radio_play"),
+        ("change de station", "radio_next"), ("mets une autre radio", "radio_next"), ("reviens à la radio d'avant", "radio_prev"),
+        ("monte le volume", "volume_up"), ("augmente le son", "volume_up"), ("diminue le son", "volume_down"),
+        ("qu'est-ce qu'il y a ce soir", "tv"), ("le programme de ce soir", "tv"),
+        ("qu'est-ce que je fais aujourd'hui", "agenda"), ("mes rendez-vous aujourd'hui", "agenda"),
+        ("mes rendez-vous de demain", "tomorrow"), ("qu'est-ce que je fais demain", "tomorrow"),
+        ("donne-moi les infos", "news"), ("quoi de neuf", "news"), ("on est le combien", "date"),
+    ],
+)
+def test_other_everyday_ways_of_saying_it_in_french(said, intent):
+    got = voice.parse_intent(said, "fr")
+    assert got and got["intent"] == intent, got
+
+
+def test_the_new_ways_of_asking_for_a_station_find_it():
+    stations = [{"name": "France Inter", "url": "a"}, {"name": "FIP", "url": "b"}]
+    for said in ("lance FIP", "je veux écouter FIP", "mets-moi FIP", "allume FIP"):
+        assert _answer(said, "fr", stations)["action"]["name"] == "FIP", said
+    assert _answer("allume la radio", "fr", stations)["action"]["name"] == "France Inter"
